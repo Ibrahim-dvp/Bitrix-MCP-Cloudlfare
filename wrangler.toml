@@ -1,0 +1,16 @@
+name = "bitrix-mcp-cloudflare"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Environment variables (set these via `wrangler secret put` or Cloudflare dashboard)
+# BITRIX_BASE_URL = "https://your-domain.bitrix24.com/rest/USER_ID"
+# BITRIX_TOKEN = "your_webhook_token"
+
+[vars]
+# Non-secret variables can go here
+NODE_ENV = "production"
+
+# For local development, create .dev.vars file with:
+# BITRIX_BASE_URL=https://your-domain.bitrix24.com/rest/USER_ID
+# BITRIX_TOKEN=your_token

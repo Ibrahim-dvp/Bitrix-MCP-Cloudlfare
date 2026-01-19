@@ -1,0 +1,5 @@
+# Local development environment variables
+# Copy this file to .dev.vars and fill in your values
+
+BITRIX_BASE_URL=https://your-domain.bitrix24.com/rest/USER_ID
+BITRIX_TOKEN=your_webhook_token

@@ -1,0 +1,85 @@
+### Bitrix24 MCP Server - API Tests
+### Replace {{baseUrl}} with your deployment URL
+### Local: http://localhost:8787
+### Production: https://your-worker.workers.dev
+
+@baseUrl = http://localhost:8787
+
+### 1. Get API Info
+GET {{baseUrl}}
+
+### 2. Health Check
+GET {{baseUrl}}/health
+
+### 3. List All Available Tools
+GET {{baseUrl}}/mcp/tools
+
+### 4. List Companies
+POST {{baseUrl}}/mcp/tools/bitrix_company_list
+Content-Type: application/json
+
+{
+  "start": 0,
+  "limit": 10
+}
+
+### 5. Search Companies by Name
+POST {{baseUrl}}/mcp/tools/bitrix_company_search
+Content-Type: application/json
+
+{
+  "query": "test"
+}
+
+### 6. Get Company by ID
+POST {{baseUrl}}/mcp/tools/bitrix_company_get
+Content-Type: application/json
+
+{
+  "id": "1"
+}
+
+### 7. Create New Company
+POST {{baseUrl}}/mcp/tools/bitrix_company_create
+Content-Type: application/json
+
+{
+  "title": "Test Company via Cloudflare",
+  "company_type": "CUSTOMER",
+  "phone": "+1234567890",
+  "email": "test@example.com",
+  "address_city": "Milan",
+  "address_country": "Italy",
+  "comments": "Created via Cloudflare Workers MCP"
+}
+
+### 8. Update Company
+POST {{baseUrl}}/mcp/tools/bitrix_company_update
+Content-Type: application/json
+
+{
+  "id": "123",
+  "title": "Updated Company Name",
+  "phone": "+9876543210"
+}
+
+### 9. Delete Company
+POST {{baseUrl}}/mcp/tools/bitrix_company_delete
+Content-Type: application/json
+
+{
+  "id": "123"
+}
+
+### 10. MCP Standard Execute Format
+POST {{baseUrl}}/mcp/execute
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "name": "bitrix_company_list",
+  "arguments": {
+    "limit": 5
+  }
+}
